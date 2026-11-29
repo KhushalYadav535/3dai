@@ -73,9 +73,14 @@ export function WayfindingAndLabels({ onPinClick }) {
         ))}
       </group>
 
-      {/* Clean floating spatial landmarks (hidden during dialogues/pause/mobile clutter) */}
+      {/* Clean floating spatial landmarks (only show contextually relevant next zones) */}
       {!currentDialogue && !isPaused && !isMobile &&
-        ZONE_PINS.filter((p) => p.scene !== currentScene).map((pin) => (
+        ZONE_PINS.filter((p) => {
+          if (p.scene === currentScene) return false;
+          if (currentScene === 'outside') return p.scene === 'security';
+          if (currentScene === 'security') return p.scene === 'reception';
+          return p.scene === 'meeting' || p.scene === 'lab';
+        }).map((pin) => (
           <Html
             key={pin.id}
             position={pin.position}

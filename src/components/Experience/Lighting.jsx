@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, useEnvironment } from '@react-three/drei';
 import * as THREE from 'three';
 import { ASSETS_MANIFEST } from '../../assets/assetsManifest';
 import { useExperienceStore } from '../../store/experienceStore';
@@ -37,10 +37,14 @@ export function Lighting() {
   const shadowRes = isMobile ? 512 : 1024;
   const isTwilight = atmosphereMode === 'twilight';
 
+  // Preload & retain both HDR maps in memory so Twilight <-> Daylight toggles instantaneously
+  const twilightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateTwilight });
+  const daylightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateDaylight });
+
   const skyUniforms = useMemo(
     () => ({
-      uTopColor: { value: new THREE.Color(isTwilight ? '#0f1c3f' : '#6395d8') },
-      uHorizonColor: { value: new THREE.Color(isTwilight ? '#4c3b6e' : '#dbe8f7') },
+      uTopColor: { value: new THREE.Color(isTwilight ? '#0f1c3f' : '#588cd4') },
+      uHorizonColor: { value: new THREE.Color(isTwilight ? '#4c3b6e' : '#dce8f8') },
       uSunGlowColor: { value: new THREE.Color(isTwilight ? '#f59e6c' : '#fff4db') },
       uSunDir: { value: new THREE.Vector3(isTwilight ? -0.6 : 0.45, isTwilight ? 0.25 : 0.62, isTwilight ? -0.7 : 0.64) },
     }),
@@ -68,28 +72,10 @@ export function Lighting() {
       </mesh>
 
       <Environment
-        files={isTwilight ? ASSETS_MANIFEST.env.corporateTwilight : ASSETS_MANIFEST.env.corporateDaylight}
+        map={isTwilight ? twilightEnv : daylightEnv}
         background={false}
         environmentIntensity={isTwilight ? 0.92 : 0.85}
-      >
-        {/* Architectural studio reflection strips for glass facade */}
-        <Lightformer
-          form="rect"
-          intensity={isTwilight ? 2.4 : 1.6}
-          color={isTwilight ? '#f9b384' : '#ffffff'}
-          position={[-20, 14, -22]}
-          scale={[30, 8, 1]}
-          target={[0, 6, 0]}
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.4}
-          color="#a78bfa"
-          position={[20, 8, 16]}
-          scale={[18, 6, 1]}
-          target={[0, 4, 4]}
-        />
-      </Environment>
+      />
 
       <hemisphereLight
         args={[

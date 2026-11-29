@@ -37,17 +37,24 @@ class WebGLErrorBoundary extends React.Component {
 
 function ProgressWatcher() {
   const { progress, active } = useProgress();
+  const isLoaded = useExperienceStore((s) => s.isLoaded);
   const setLoadProgress = useExperienceStore((s) => s.setLoadProgress);
   const setIsLoaded = useExperienceStore((s) => s.setIsLoaded);
 
   useEffect(() => {
-    setLoadProgress(Math.round(progress));
+    if (isLoaded) return undefined;
+    const raf = requestAnimationFrame(() => {
+      setLoadProgress(Math.round(progress));
+    });
     if (!active && progress >= 100) {
-      const timer = setTimeout(() => setIsLoaded(true), 220);
-      return () => clearTimeout(timer);
+      const timer = setTimeout(() => setIsLoaded(true), 240);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
     }
-    return undefined;
-  }, [progress, active, setLoadProgress, setIsLoaded]);
+    return () => cancelAnimationFrame(raf);
+  }, [progress, active, isLoaded, setLoadProgress, setIsLoaded]);
 
   return null;
 }
@@ -98,8 +105,8 @@ export function Experience() {
           }}
         >
           <ProgressWatcher />
-          <Lighting />
           <Suspense fallback={null}>
+            <Lighting />
             <SceneManager />
             <PostEffects />
           </Suspense>

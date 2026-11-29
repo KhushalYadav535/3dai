@@ -605,7 +605,7 @@ button:active {
 .hud-quick-actions {
   position: fixed;
   left: 1.25rem;
-  bottom: 4.5rem;
+  bottom: 7.2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -994,19 +994,18 @@ button:active {
   box-shadow: 0 0 8px #A78BFA;
 }
 
-/* Live Objective Tracker */
+/* Live Objective Tracker (bottom-left above keyboard hints) */
 .hud-objective-bar {
   position: fixed;
-  top: 64px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 1.25rem;
+  bottom: 4.35rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.36rem 0.9rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 999px;
-  background: rgba(12, 21, 46, 0.82);
-  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(12, 21, 46, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.32);
   font-size: 0.77rem;
   font-weight: 500;
   color: var(--sd-slate);

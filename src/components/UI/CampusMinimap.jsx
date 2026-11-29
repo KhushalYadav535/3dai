@@ -7,6 +7,7 @@ const MINIMAP_ZONES = [
   { id: 'security', label: 'Security', x: 0, z: 5.5 },
   { id: 'reception', label: 'Reception', x: 0, z: -4.2 },
   { id: 'meeting', label: 'Meeting', x: -11.5, z: -13.5 },
+  { id: 'workstations', label: 'Engineering Wing', x: 11.5, z: -13.5 },
   { id: 'lab', label: 'AI Lab', x: 0, z: -15.5 },
 ];
 

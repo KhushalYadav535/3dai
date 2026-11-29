@@ -11,11 +11,11 @@ export function PostEffects() {
     <EffectComposer multisampling={0}>
       <Bloom
         mipmapBlur
-        luminanceThreshold={0.96}
-        luminanceSmoothing={0.25}
-        intensity={0.40}
+        luminanceThreshold={1.15}
+        luminanceSmoothing={0.22}
+        intensity={0.30}
       />
-      <Vignette eskil={false} offset={0.20} darkness={0.34} />
+      <Vignette eskil={false} offset={0.22} darkness={0.30} />
     </EffectComposer>
   );
 }

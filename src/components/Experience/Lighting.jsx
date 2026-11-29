@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useThree } from '@react-three/fiber';
 import { Environment, useEnvironment } from '@react-three/drei';
 import * as THREE from 'three';
 import { ASSETS_MANIFEST } from '../../assets/assetsManifest';
@@ -34,22 +35,35 @@ export function Lighting() {
   const isMobile = useExperienceStore((s) => s.isMobile);
   const atmosphereMode = useExperienceStore((s) => s.atmosphereMode);
   const aiLabMode = useExperienceStore((s) => s.aiLabMode);
+  const gl = useThree((s) => s.gl);
   const shadowRes = isMobile ? 512 : 1024;
   const isTwilight = atmosphereMode === 'twilight';
 
-  // Preload & retain both HDR maps in memory so Twilight <-> Daylight toggles instantaneously
+  // Preload & retain both HDR maps in memory so Twilight <-> Daylight toggles instantaneously without recompiling shaders
   const twilightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateTwilight });
   const daylightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateDaylight });
 
   const skyUniforms = useMemo(
     () => ({
-      uTopColor: { value: new THREE.Color(isTwilight ? '#0f1c3f' : '#588cd4') },
-      uHorizonColor: { value: new THREE.Color(isTwilight ? '#4c3b6e' : '#dce8f8') },
-      uSunGlowColor: { value: new THREE.Color(isTwilight ? '#f59e6c' : '#fff4db') },
-      uSunDir: { value: new THREE.Vector3(isTwilight ? -0.6 : 0.45, isTwilight ? 0.25 : 0.62, isTwilight ? -0.7 : 0.64) },
+      uTopColor: { value: new THREE.Color('#0f1c3f') },
+      uHorizonColor: { value: new THREE.Color('#4c3b6e') },
+      uSunGlowColor: { value: new THREE.Color('#f59e6c') },
+      uSunDir: { value: new THREE.Vector3(-0.6, 0.25, -0.7) },
     }),
-    [isTwilight]
+    []
   );
+
+  useEffect(() => {
+    skyUniforms.uTopColor.value.set(isTwilight ? '#0f1c3f' : '#588cd4');
+    skyUniforms.uHorizonColor.value.set(isTwilight ? '#4c3b6e' : '#dce8f8');
+    skyUniforms.uSunGlowColor.value.set(isTwilight ? '#f59e6c' : '#fff4db');
+    skyUniforms.uSunDir.value.set(
+      isTwilight ? -0.6 : 0.45,
+      isTwilight ? 0.25 : 0.62,
+      isTwilight ? -0.7 : 0.64
+    );
+    gl.toneMappingExposure = isTwilight ? 1.0 : 0.88;
+  }, [isTwilight, skyUniforms, gl]);
 
   const labAccentColor =
     aiLabMode === 'vision' ? '#38BDF8' : aiLabMode === 'telemetry' ? '#10B981' : '#7C3AED';
@@ -74,20 +88,20 @@ export function Lighting() {
       <Environment
         map={isTwilight ? twilightEnv : daylightEnv}
         background={false}
-        environmentIntensity={isTwilight ? 0.92 : 0.85}
+        environmentIntensity={isTwilight ? 0.88 : 0.65}
       />
 
       <hemisphereLight
         args={[
-          isTwilight ? '#b8c8f8' : '#eef4ff',
-          isTwilight ? '#2b334f' : '#8b95a8',
-          isTwilight ? 0.72 : 0.65,
+          isTwilight ? '#b8c8f8' : '#e6effd',
+          isTwilight ? '#2b334f' : '#7d889c',
+          isTwilight ? 0.72 : 0.56,
         ]}
       />
 
       <directionalLight
         position={isTwilight ? [-20, 18, 20] : [18, 28, 22]}
-        intensity={isTwilight ? 1.55 : 1.7}
+        intensity={isTwilight ? 1.52 : 1.38}
         color={isTwilight ? '#ffd8b0' : '#fffaf0'}
         castShadow
         shadow-mapSize-width={shadowRes}
@@ -102,18 +116,18 @@ export function Lighting() {
       />
 
       {/* Exterior entrance canopy & violet atrium architectural glow */}
-      <pointLight position={[0, 4.1, 12.2]} intensity={2.2} distance={15} decay={2} color="#ede9fe" />
-      <pointLight position={[-11, 2.5, 9.2]} intensity={2.4} distance={14} decay={2} color="#8b5cf6" />
-      <pointLight position={[11, 2.5, 9.2]} intensity={2.0} distance={14} decay={2} color="#7c3aed" />
+      <pointLight position={[0, 4.1, 12.2]} intensity={isTwilight ? 2.2 : 1.1} distance={15} decay={2} color="#ede9fe" />
+      <pointLight position={[-11, 2.5, 9.2]} intensity={isTwilight ? 2.4 : 1.0} distance={14} decay={2} color="#8b5cf6" />
+      <pointLight position={[11, 2.5, 9.2]} intensity={isTwilight ? 2.0 : 1.0} distance={14} decay={2} color="#7c3aed" />
 
       {/* Interior warm architectural atrium illumination */}
-      <pointLight position={[0, 4.1, 4.5]} intensity={2.1} distance={15} decay={2} color="#f5f7ff" />
-      <pointLight position={[0, 4.1, -4.5]} intensity={2.5} distance={17} decay={2} color="#fff3e0" />
-      <pointLight position={[-11.5, 3.6, -13.5]} intensity={2.1} distance={14} decay={2} color="#f8fafc" />
-      <pointLight position={[11.5, 3.6, -13.5]} intensity={1.8} distance={14} decay={2} color="#eef2ff" />
+      <pointLight position={[0, 4.1, 4.5]} intensity={isTwilight ? 2.0 : 1.35} distance={15} decay={2} color="#f5f7ff" />
+      <pointLight position={[0, 4.1, -4.5]} intensity={isTwilight ? 2.25 : 1.4} distance={17} decay={2} color="#fff3e0" />
+      <pointLight position={[-11.5, 3.6, -13.5]} intensity={isTwilight ? 2.0 : 1.35} distance={14} decay={2} color="#f8fafc" />
+      <pointLight position={[11.5, 3.6, -13.5]} intensity={isTwilight ? 1.9 : 1.35} distance={14} decay={2} color="#eef2ff" />
 
       {/* Sentient Digital AI Innovation Lab dynamic core light */}
-      <pointLight position={[0, 2.8, -15.5]} intensity={4.2} distance={14} decay={2} color={labAccentColor} />
+      <pointLight position={[0, 2.8, -15.5]} intensity={4.0} distance={14} decay={2} color={labAccentColor} />
     </>
   );
 }

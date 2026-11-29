@@ -10,6 +10,7 @@ import { GameHUD } from './components/UI/GameHUD';
 import { DialogueBox } from './components/UI/DialogueBox';
 import { PauseMenu } from './components/UI/PauseMenu';
 import { MobileControls } from './components/UI/MobileControls';
+import { ConsultationModal } from './components/UI/ConsultationModal';
 
 export default function App() {
   const setIsMobile = useExperienceStore((s) => s.setIsMobile);
@@ -70,6 +71,7 @@ export default function App() {
       <DialogueBox />
       <PauseMenu />
       <MobileControls />
+      <ConsultationModal />
 
       {screenMode === 'experience' && (
         <div

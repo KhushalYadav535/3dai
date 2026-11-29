@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useProgress } from '@react-three/drei';
 import * as THREE from 'three';
@@ -36,25 +36,40 @@ class WebGLErrorBoundary extends React.Component {
 }
 
 function ProgressWatcher() {
-  const { progress, active } = useProgress();
+  const { progress, active, loaded } = useProgress();
   const isLoaded = useExperienceStore((s) => s.isLoaded);
   const setLoadProgress = useExperienceStore((s) => s.setLoadProgress);
   const setIsLoaded = useExperienceStore((s) => s.setIsLoaded);
+  const maxShownRef = useRef(6);
+  const realPctRef = useRef(6);
 
   useEffect(() => {
     if (isLoaded) return undefined;
-    const raf = requestAnimationFrame(() => {
-      setLoadProgress(Math.round(progress));
-    });
+    const ratioPct = loaded > 0 ? Math.min(96, Math.round((loaded / 16) * 100)) : 6;
+    const rawPct = Math.round(progress);
+    realPctRef.current = Math.max(realPctRef.current, ratioPct, rawPct);
+
     if (!active && progress >= 100) {
+      maxShownRef.current = 100;
+      setLoadProgress(100);
       const timer = setTimeout(() => setIsLoaded(true), 240);
-      return () => {
-        cancelAnimationFrame(raf);
-        clearTimeout(timer);
-      };
+      return () => clearTimeout(timer);
     }
-    return () => cancelAnimationFrame(raf);
-  }, [progress, active, isLoaded, setLoadProgress, setIsLoaded]);
+    return undefined;
+  }, [progress, active, loaded, isLoaded, setLoadProgress, setIsLoaded]);
+
+  useEffect(() => {
+    if (isLoaded) return undefined;
+    setLoadProgress(maxShownRef.current);
+    const interval = setInterval(() => {
+      const cap = realPctRef.current >= 98 ? 100 : Math.max(realPctRef.current, Math.min(92, maxShownRef.current + 4));
+      if (cap > maxShownRef.current) {
+        maxShownRef.current = cap;
+        setLoadProgress(cap);
+      }
+    }, 180);
+    return () => clearInterval(interval);
+  }, [isLoaded, setLoadProgress]);
 
   return null;
 }
@@ -63,20 +78,6 @@ export function Experience() {
   const isMobile = useExperienceStore((s) => s.isMobile);
   const webglError = useExperienceStore((s) => s.webglError);
   const setWebglError = useExperienceStore((s) => s.setWebglError);
-
-  if (webglError) {
-    return (
-      <div className="webgl-fallback">
-        <div className="fallback-card">
-          <h2>3D Graphics Context Unavailable</h2>
-          <p>{webglError}</p>
-          <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
-            Restore 3D View
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <WebGLErrorBoundary>
@@ -112,6 +113,17 @@ export function Experience() {
           </Suspense>
         </Canvas>
       </div>
+      {webglError && (
+        <div className="webgl-fallback">
+          <div className="fallback-card">
+            <h2>3D Graphics Context Unavailable</h2>
+            <p>{webglError}</p>
+            <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+              Restore 3D View
+            </button>
+          </div>
+        </div>
+      )}
     </WebGLErrorBoundary>
   );
 }

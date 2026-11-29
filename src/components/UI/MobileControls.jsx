@@ -4,8 +4,10 @@ import { useExperienceStore } from '../../store/experienceStore';
 export function MobileControls() {
   const screenMode = useExperienceStore((s) => s.screenMode);
   const isMobile = useExperienceStore((s) => s.isMobile);
+  const forceTouchControls = useExperienceStore((s) => s.forceTouchControls);
   const isPaused = useExperienceStore((s) => s.isPaused);
   const currentDialogue = useExperienceStore((s) => s.currentDialogue);
+  const bookingOpen = useExperienceStore((s) => s.bookingOpen);
   const interactionTarget = useExperienceStore((s) => s.interactionTarget);
   const setMobileJoystick = useExperienceStore((s) => s.setMobileJoystick);
 
@@ -14,7 +16,7 @@ export function MobileControls() {
   const baseRef = useRef(null);
   const pointerIdRef = useRef(null);
 
-  if (screenMode !== 'experience' || !isMobile || isPaused || currentDialogue) {
+  if (screenMode !== 'experience' || (!isMobile && !forceTouchControls) || isPaused || currentDialogue || bookingOpen) {
     return null;
   }
 

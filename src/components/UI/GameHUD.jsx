@@ -11,6 +11,7 @@ const MOBILE_SHORT_LABELS = {
   security: 'Security',
   reception: 'Reception',
   meeting: 'Meeting',
+  workstations: 'Engineering',
   lab: 'AI Lab',
 };
 
@@ -19,12 +20,18 @@ export function GameHUD() {
   const isLoaded = useExperienceStore((s) => s.isLoaded);
   const currentScene = useExperienceStore((s) => s.currentScene);
   const currentDialogue = useExperienceStore((s) => s.currentDialogue);
+  const bookingOpen = useExperienceStore((s) => s.bookingOpen);
+  const bookingSubmitted = useExperienceStore((s) => s.bookingSubmitted);
   const soundEnabled = useExperienceStore((s) => s.soundEnabled);
+  const voiceEnabled = useExperienceStore((s) => s.voiceEnabled);
   const isMobile = useExperienceStore((s) => s.isMobile);
+  const forceTouchControls = useExperienceStore((s) => s.forceTouchControls);
   const cameraConfig = useExperienceStore((s) => s.cameraConfig);
   const gateOpen = useExperienceStore((s) => s.gateOpen);
   const guardGreeted = useExperienceStore((s) => s.guardGreeted);
   const receptionGreeted = useExperienceStore((s) => s.receptionGreeted);
+  const escortActive = useExperienceStore((s) => s.escortActive);
+  const exteriorTourActive = useExperienceStore((s) => s.exteriorTourActive);
   const selectedRequirement = useExperienceStore((s) => s.selectedRequirement);
   const atmosphereMode = useExperienceStore((s) => s.atmosphereMode);
   const bloomEnabled = useExperienceStore((s) => s.bloomEnabled);
@@ -34,8 +41,12 @@ export function GameHUD() {
   const showMinimap = useExperienceStore((s) => s.showMinimap);
 
   const toggleSound = useExperienceStore((s) => s.toggleSound);
+  const toggleVoice = useExperienceStore((s) => s.toggleVoice);
   const toggleAtmosphere = useExperienceStore((s) => s.toggleAtmosphere);
   const setBloomEnabled = useExperienceStore((s) => s.setBloomEnabled);
+  const setForceTouchControls = useExperienceStore((s) => s.setForceTouchControls);
+  const setExteriorTourActive = useExperienceStore((s) => s.setExteriorTourActive);
+  const openBooking = useExperienceStore((s) => s.openBooking);
   const setAiLabMode = useExperienceStore((s) => s.setAiLabMode);
   const toggleMeetingSlide = useExperienceStore((s) => s.toggleMeetingSlide);
   const toggleMinimap = useExperienceStore((s) => s.toggleMinimap);
@@ -52,17 +63,25 @@ export function GameHUD() {
 
   if (screenMode !== 'experience' || !isLoaded) return null;
 
-  let currentObjective = 'Walk into the automatic entrance or click Enter Office';
-  if (currentScene === 'security' && !gateOpen) {
+  let currentObjective = exteriorTourActive
+    ? 'Architectural Exterior Tour — Drag to inspect manually or click Enter Office'
+    : 'Walk into the automatic entrance or click Enter Office';
+  if (escortActive) {
+    currentObjective = 'Concierge Elena Rostova is escorting you through Sentient Digital HQ';
+  } else if (currentScene === 'security' && !gateOpen) {
     currentObjective = guardGreeted
       ? 'Select your visit purpose with Security Officer Marcus Vance'
       : 'Approach Security Checkpoint to check in';
-  } else if (gateOpen && !receptionGreeted) {
+  } else if (gateOpen && !receptionGreeted && currentScene !== 'outside') {
     currentObjective = 'Proceed inside to Reception to meet Concierge Elena Rostova';
   } else if (receptionGreeted && currentScene === 'reception') {
-    currentObjective = 'Tour the Executive Meeting Room or AI Innovation Lab';
+    currentObjective = 'Ask Elena to escort you to Meeting Room, Engineering Wing, or AI Lab';
   } else if (currentScene === 'meeting') {
-    currentObjective = 'Executive Meeting Room — Sit at the table or switch presentation slides';
+    currentObjective = bookingSubmitted
+      ? `Briefing Confirmed (${bookingSubmitted.referenceId}) — Continue exploring HQ anytime`
+      : 'Executive Meeting Room — Sit at the table, switch slides, or Book Consultation';
+  } else if (currentScene === 'workstations') {
+    currentObjective = 'Product Engineering Wing — Inspect SentientCore, CoreBank & HRMS Copilot';
   } else if (currentScene === 'lab') {
     currentObjective = 'AI Innovation Lab — Switch live holographic neural modes below';
   }
@@ -147,14 +166,32 @@ export function GameHUD() {
         <div className="hud-top-actions">
           <button
             type="button"
-            className="hud-text-btn"
+            className={isMobile ? 'hud-icon-btn' : 'hud-text-btn'}
+            aria-label={voiceEnabled ? 'Mute NPC Voice' : 'Enable NPC Voice'}
+            title={voiceEnabled ? 'Elena & Marcus Voice On' : 'NPC Voice Off'}
+            onClick={() => {
+              playClip('uiClick');
+              toggleVoice();
+            }}
+          >
+            {isMobile
+              ? (voiceEnabled ? '🎙' : '🔇')
+              : (voiceEnabled ? '🎙 Voice On' : '🎙 Voice Off')}
+          </button>
+
+          <button
+            type="button"
+            className={isMobile ? 'hud-icon-btn' : 'hud-text-btn'}
+            aria-label="Switch Twilight or Daylight Atmosphere"
             title="Switch Twilight / Daylight Atmosphere"
             onClick={() => {
               playClip('uiClick');
               toggleAtmosphere();
             }}
           >
-            {atmosphereMode === 'twilight' ? '☾ Twilight' : '☀ Daylight'}
+            {isMobile
+              ? (atmosphereMode === 'twilight' ? '☾' : '☀')
+              : (atmosphereMode === 'twilight' ? '☾ Twilight' : '☀ Daylight')}
           </button>
 
           <button
@@ -253,6 +290,14 @@ export function GameHUD() {
                   onChange={() => toggleMinimap()}
                 />
               </label>
+              <label className="setting-toggle-row">
+                <span>On-Screen Touch Joystick</span>
+                <input
+                  type="checkbox"
+                  checked={forceTouchControls}
+                  onChange={(e) => setForceTouchControls(e.target.checked)}
+                />
+              </label>
               <button type="button" className="btn-outline btn-sm" onClick={togglePointerLock}>
                 {pointerLocked ? 'Exit Free Look (ESC)' : 'Enable Free Look (Pointer Lock)'}
               </button>
@@ -267,7 +312,7 @@ export function GameHUD() {
       )}
 
       {/* Quick Context Action Bar for Exterior & Post-Reception */}
-      {!currentDialogue && (
+      {!currentDialogue && !bookingOpen && (
         <div className="hud-quick-actions">
           {currentScene === 'outside' && (
             <>
@@ -283,13 +328,13 @@ export function GameHUD() {
               </button>
               <button
                 type="button"
-                className="quick-pill"
+                className={`quick-pill ${exteriorTourActive ? 'primary' : ''}`}
                 onClick={() => {
                   playClip('uiClick');
-                  jumpToScene('outside');
+                  setExteriorTourActive(!exteriorTourActive);
                 }}
               >
-                Explore Exterior
+                {exteriorTourActive ? 'Stop Exterior Tour' : 'Explore Exterior'}
               </button>
             </>
           )}
@@ -309,13 +354,23 @@ export function GameHUD() {
             <>
               <button
                 type="button"
-                className="quick-pill primary"
+                className={`quick-pill ${currentScene === 'reception' ? 'primary' : ''}`}
                 onClick={() => {
                   playClip('uiClick');
                   handleAction('PROCEED_TO_MEETING');
                 }}
               >
-                Proceed to Meeting Room
+                Meeting Suite
+              </button>
+              <button
+                type="button"
+                className="quick-pill"
+                onClick={() => {
+                  playClip('uiClick');
+                  handleAction('PROCEED_TO_WORKSTATIONS');
+                }}
+              >
+                Engineering Wing
               </button>
               <button
                 type="button"
@@ -325,9 +380,21 @@ export function GameHUD() {
                   handleAction('PROCEED_TO_LAB');
                 }}
               >
-                Visit AI Innovation Lab
+                AI Innovation Lab
               </button>
             </>
+          )}
+          {(currentScene === 'meeting' || currentScene === 'workstations' || currentScene === 'lab') && (
+            <button
+              type="button"
+              className="quick-pill primary"
+              onClick={() => {
+                playClip('uiClick');
+                openBooking();
+              }}
+            >
+              {bookingSubmitted ? `Briefing ${bookingSubmitted.referenceId} ✓` : 'Book Consultation'}
+            </button>
           )}
           {currentScene === 'meeting' && (
             <>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF } from '@react-three/drei';
+import gsap from 'gsap';
 import { ASSETS_MANIFEST } from '../../assets/assetsManifest';
 import { useExperienceStore } from '../../store/experienceStore';
 import { animateSecurityGateLeaves } from '../../animations/transitions';
@@ -15,10 +16,12 @@ export function SecurityScene({ customerPoseRef, onInteractSecurity }) {
   const gateNodes = useMemo(() => {
     let left = null;
     let right = null;
+    let passCard = null;
     const ledMaterials = [];
     checkpointScene.traverse((obj) => {
       if (obj.name === 'GateLeafLeft') left = obj;
       if (obj.name === 'GateLeafRight') right = obj;
+      if (obj.name === 'VisitorPassCard') passCard = obj;
       if (obj.name.startsWith('TurnstileLED') && obj.material) {
         ledMaterials.push(obj.material);
       }
@@ -28,11 +31,18 @@ export function SecurityScene({ customerPoseRef, onInteractSecurity }) {
         obj.receiveShadow = true;
       }
     });
-    return { left, right, ledMaterials };
+    return { left, right, passCard, ledMaterials };
   }, [checkpointScene]);
 
   useEffect(() => {
     animateSecurityGateLeaves(gateNodes.left, gateNodes.right, gateOpen);
+    if (gateNodes.passCard) {
+      gsap.to(gateNodes.passCard.position, {
+        z: gateOpen ? 0.42 : 0.22,
+        duration: 0.7,
+        ease: 'back.out(1.4)',
+      });
+    }
     for (const m of gateNodes.ledMaterials) {
       if (gateOpen) {
         m.color.set('#10B981');

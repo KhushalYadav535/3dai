@@ -30,6 +30,7 @@ const ZONE_PINS = [
   { id: 'security_guard', label: 'Security Check-In', position: [-1.85, 2.25, 5.75], scene: 'security' },
   { id: 'receptionist', label: 'Reception Concierge', position: [0.45, 2.25, -5.05], scene: 'reception' },
   { id: 'meeting_room', label: 'Meeting Suite', position: [-10.8, 2.55, -13.5], scene: 'meeting' },
+  { id: 'workstations', label: 'Engineering Wing', position: [10.8, 2.55, -13.5], scene: 'workstations' },
   { id: 'ai_lab', label: 'AI Innovation Lab', position: [0, 3.15, -15.5], scene: 'lab' },
 ];
 
@@ -79,7 +80,7 @@ export function WayfindingAndLabels({ onPinClick }) {
           if (p.scene === currentScene) return false;
           if (currentScene === 'outside') return p.scene === 'security';
           if (currentScene === 'security') return p.scene === 'reception';
-          return p.scene === 'meeting' || p.scene === 'lab';
+          return p.scene === 'meeting' || p.scene === 'workstations' || p.scene === 'lab';
         }).map((pin) => (
           <Html
             key={pin.id}

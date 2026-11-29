@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useExperienceStore } from '../../store/experienceStore';
 import { useAudio } from '../../hooks/useAudio';
+import { useVoice } from '../../hooks/useVoice';
 
 export function DialogueBox() {
   const currentDialogue = useExperienceStore((s) => s.currentDialogue);
   const handleDialogueOption = useExperienceStore((s) => s.handleDialogueOption);
   const closeDialogue = useExperienceStore((s) => s.closeDialogue);
   const { playClip } = useAudio();
+  useVoice(currentDialogue);
   const boxRef = useRef(null);
 
   useEffect(() => {

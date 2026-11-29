@@ -117,6 +117,8 @@ export function SceneManager() {
         }
       } else if (x < -6.8 && z < -8.6 && z > -18.2) {
         if (state.currentScene !== 'meeting') state.setCurrentScene('meeting');
+      } else if (x > 6.8 && z < -8.6 && z > -18.2) {
+        if (state.currentScene !== 'workstations') state.setCurrentScene('workstations');
       } else if (Math.abs(x) < 5.4 && z < -10.2 && z > -20.5) {
         if (state.currentScene !== 'lab') state.setCurrentScene('lab');
       } else if (z < 3.6) {
@@ -161,6 +163,10 @@ export function SceneManager() {
         onInteractMeeting={() => {
           playClip('uiClick');
           triggerInteraction({ id: 'meeting_room' });
+        }}
+        onInteractWorkstations={() => {
+          playClip('uiClick');
+          triggerInteraction({ id: 'workstations' });
         }}
         onInteractLab={() => {
           playClip('uiClick');

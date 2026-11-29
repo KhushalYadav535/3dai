@@ -52,14 +52,6 @@ export function AmbientStaff() {
         position={[12.55, 0.02, -12.32]}
         rotationY={Math.PI}
         primaryClip="Sitting"
-      />
-
-      {/* Engineering Lead reviewing live Product Showcase screen */}
-      <StaffMember
-        modelUrl={ASSETS_MANIFEST.models.customer.url}
-        position={[10.2, 0.02, -11.35]}
-        rotationY={-0.35}
-        primaryClip="Idle"
         alternateClip="HandGestures"
         intervalMs={7200}
       />

@@ -39,9 +39,8 @@ export function Lighting() {
   const shadowRes = isMobile ? 512 : 1024;
   const isTwilight = atmosphereMode === 'twilight';
 
-  // Preload & retain both HDR maps in memory so Twilight <-> Daylight toggles instantaneously without recompiling shaders
+  // Load single compact twilight HDR cubemap cleanly without synchronous dual-PMREM stalls
   const twilightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateTwilight });
-  const daylightEnv = useEnvironment({ files: ASSETS_MANIFEST.env.corporateDaylight });
 
   const skyUniforms = useMemo(
     () => ({
@@ -62,7 +61,7 @@ export function Lighting() {
       isTwilight ? 0.25 : 0.62,
       isTwilight ? -0.7 : 0.64
     );
-    gl.toneMappingExposure = isTwilight ? 1.0 : 0.88;
+    gl.toneMappingExposure = isTwilight ? 1.02 : 0.86;
   }, [isTwilight, skyUniforms, gl]);
 
   const labAccentColor =
@@ -86,9 +85,9 @@ export function Lighting() {
       </mesh>
 
       <Environment
-        map={isTwilight ? twilightEnv : daylightEnv}
+        map={twilightEnv}
         background={false}
-        environmentIntensity={isTwilight ? 0.88 : 0.65}
+        environmentIntensity={isTwilight ? 0.90 : 0.56}
       />
 
       <hemisphereLight

@@ -51,16 +51,19 @@ function ProgressWatcher() {
 
     if (!active && progress >= 100) {
       maxShownRef.current = 100;
-      setLoadProgress(100);
+      const raf = requestAnimationFrame(() => setLoadProgress(100));
       const timer = setTimeout(() => setIsLoaded(true), 240);
-      return () => clearTimeout(timer);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
     }
     return undefined;
   }, [progress, active, loaded, isLoaded, setLoadProgress, setIsLoaded]);
 
   useEffect(() => {
     if (isLoaded) return undefined;
-    setLoadProgress(maxShownRef.current);
+    const startRaf = requestAnimationFrame(() => setLoadProgress(maxShownRef.current));
     const interval = setInterval(() => {
       const cap = realPctRef.current >= 98 ? 100 : Math.max(realPctRef.current, Math.min(92, maxShownRef.current + 4));
       if (cap > maxShownRef.current) {
@@ -68,7 +71,10 @@ function ProgressWatcher() {
         setLoadProgress(cap);
       }
     }, 180);
-    return () => clearInterval(interval);
+    return () => {
+      cancelAnimationFrame(startRaf);
+      clearInterval(interval);
+    };
   }, [isLoaded, setLoadProgress]);
 
   return null;

@@ -177,7 +177,7 @@ export const useExperienceStore = create((set, get) => ({
     const { walkQueue, onWalkCompleteAction } = get();
     if (walkQueue.length <= 1) {
       set({ walkQueue: [], onWalkCompleteAction: null, escortActive: false, escortQueue: [] });
-      if (onCompleteAction) get().handleAction(onCompleteAction);
+      if (onWalkCompleteAction) get().handleAction(onWalkCompleteAction);
     } else {
       set({ walkQueue: walkQueue.slice(1) });
     }

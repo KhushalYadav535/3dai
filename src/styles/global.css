@@ -462,14 +462,15 @@ button:active {
 .hud-brand-pill {
   display: flex;
   align-items: center;
-  padding: 0.45rem 0.75rem;
+  flex-shrink: 0;
+  padding: 0.42rem 0.72rem;
   border-radius: 12px;
   background: rgba(12, 21, 46, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .hud-logo {
-  height: 30px;
+  height: 28px;
 }
 
 .hud-mark {
@@ -480,26 +481,32 @@ button:active {
 .hud-scene-progress {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem;
+  gap: 0.22rem;
+  padding: 0.28rem;
   border-radius: 999px;
   background: rgba(12, 21, 46, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.16);
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hud-scene-progress::-webkit-scrollbar {
+  display: none;
 }
 
 .scene-step-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.72rem;
+  gap: 0.32rem;
+  padding: 0.32rem 0.52rem;
   border-radius: 999px;
   background: transparent;
   color: var(--sd-muted);
-  font-size: 0.78rem;
+  font-size: 0.71rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .scene-step-btn.is-active {
@@ -509,20 +516,21 @@ button:active {
 }
 
 .step-num {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   background: rgba(255, 255, 255, 0.14);
 }
 
 .hud-top-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .hud-icon-btn {
@@ -551,11 +559,13 @@ button:active {
 }
 
 .hud-text-btn {
-  height: 38px;
-  padding: 0 0.85rem;
+  height: 36px;
+  padding: 0 0.72rem;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--sd-white);
   background: var(--sd-navy-glass);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -954,13 +964,18 @@ button:active {
 .scroll-story-rail {
   position: fixed;
   top: 72px;
-  right: 8px;
-  width: 14px;
+  right: 0;
+  width: 4px;
   height: calc(100vh - 150px);
   overflow-y: auto;
   z-index: 19;
-  opacity: 0.38;
-  scrollbar-width: thin;
+  opacity: 0;
+  pointer-events: none;
+  scrollbar-width: none;
+}
+
+.scroll-story-rail::-webkit-scrollbar {
+  display: none;
 }
 
 .scroll-story-section {

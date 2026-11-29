@@ -1,0 +1,30 @@
+{
+  "name": "sentient-virtual-office",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sentient Digital Interactive 3D Virtual Office Experience",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "@react-three/postprocessing": "^2.19.1",
+    "gsap": "^3.12.5",
+    "postprocessing": "^6.39.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.0.11",
+    "@gltf-transform/extensions": "^4.0.11",
+    "@gltf-transform/functions": "^4.0.11",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

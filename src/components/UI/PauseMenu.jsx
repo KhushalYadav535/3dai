@@ -9,7 +9,7 @@ export function PauseMenu() {
   const setPaused = useExperienceStore((s) => s.setPaused);
   const restartExperience = useExperienceStore((s) => s.restartExperience);
   const jumpToScene = useExperienceStore((s) => s.jumpToScene);
-  const setScreenMode = useExperienceStore((s) => s.setScreenMode);
+  const exitToMainMenu = useExperienceStore((s) => s.exitToMainMenu);
   const { playClip } = useAudio();
 
   if (screenMode !== 'experience' || !isPaused) return null;
@@ -65,8 +65,7 @@ export function PauseMenu() {
             className="btn-outline"
             onClick={() => {
               playClip('uiClick');
-              setPaused(false);
-              setScreenMode('menu');
+              exitToMainMenu();
             }}
           >
             Return to Main Menu

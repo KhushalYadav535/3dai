@@ -200,6 +200,15 @@ export function ReceptionScene({
       {/* Ambient Staff Seated at Workstations */}
       <AmbientStaff />
 
+      {/* Dr. Amara Chen — Principal AI Architect stationed in AI Innovation Lab */}
+      <Employee
+        role="architect"
+        position={[-1.65, 0, -14.15]}
+        baseRotationY={0.42}
+        customerPoseRef={customerPoseRef}
+        onInteract={onInteractLab}
+      />
+
       {/* Receptionist / Client Concierge */}
       <Employee
         role="receptionist"

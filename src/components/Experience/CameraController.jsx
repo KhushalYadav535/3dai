@@ -161,9 +161,11 @@ export function CameraController({ customerPoseRef, cameraYawRef }) {
     // Focus point at character shoulder/head height
     _desiredTarget.set(p.x, p.y + 1.38, p.z);
 
-    // Offset slightly toward speaker/escort during active dialogue for cinematic framing
+    // Offset slightly toward speaker/architect/escort during active dialogue for cinematic framing
     if (currentDialogue?.id?.startsWith('security')) {
       _desiredTarget.set((p.x - 1.85) * 0.5, 1.38, (p.z + 5.75) * 0.5);
+    } else if (currentDialogue?.id === 'lab_arrival') {
+      _desiredTarget.set((p.x - 1.55) * 0.45, 1.42, (p.z - 14.3) * 0.5);
     } else if (currentDialogue && window.__sentientEscortPose?.current?.position) {
       const ep = window.__sentientEscortPose.current.position;
       if (Math.hypot(ep.x - p.x, ep.z - p.z) < 7.5) {
@@ -212,7 +214,8 @@ export function CameraController({ customerPoseRef, cameraYawRef }) {
     }
 
     _desiredPos.set(camX, camY, camZ);
-    if (snapNow) {
+    const bigJump = _desiredPos.distanceTo(camera.position) > 12.0;
+    if (snapNow || bigJump) {
       camera.position.copy(_desiredPos);
       _smoothTarget.copy(_desiredTarget);
     } else {

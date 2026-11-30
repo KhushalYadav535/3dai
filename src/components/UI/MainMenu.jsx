@@ -8,7 +8,8 @@ export function MainMenu() {
   const soundEnabled = useExperienceStore((s) => s.soundEnabled);
   const toggleSound = useExperienceStore((s) => s.toggleSound);
   const setScreenMode = useExperienceStore((s) => s.setScreenMode);
-  const enterOfficeFromOutside = useExperienceStore((s) => s.enterOfficeFromOutside);
+  const restartExperience = useExperienceStore((s) => s.restartExperience);
+  const startGuidedTour = useExperienceStore((s) => s.startGuidedTour);
   const { playClip } = useAudio();
 
   if (screenMode !== 'menu' || !isLoaded) return null;
@@ -45,7 +46,7 @@ export function MainMenu() {
               className="btn-primary"
               onClick={() => {
                 playClip('uiClick');
-                setScreenMode('experience');
+                restartExperience();
               }}
             >
               <img src="/assets/images/icons/icon-enter.svg" alt="" className="btn-icon" />
@@ -57,7 +58,7 @@ export function MainMenu() {
               className="btn-accent"
               onClick={() => {
                 playClip('uiClick');
-                enterOfficeFromOutside();
+                startGuidedTour();
               }}
             >
               Guided Walk-In Tour

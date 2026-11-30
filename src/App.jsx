@@ -11,12 +11,14 @@ import { DialogueBox } from './components/UI/DialogueBox';
 import { PauseMenu } from './components/UI/PauseMenu';
 import { MobileControls } from './components/UI/MobileControls';
 import { ConsultationModal } from './components/UI/ConsultationModal';
+import { useGlobalVoiceCoordinator } from './hooks/useVoice';
 
 export default function App() {
   const setIsMobile = useExperienceStore((s) => s.setIsMobile);
   const screenMode = useExperienceStore((s) => s.screenMode);
   const scrollRailRef = useRef(null);
   const wheelCooldownRef = useRef(0);
+  useGlobalVoiceCoordinator();
 
   useEffect(() => {
     const checkViewport = () => {

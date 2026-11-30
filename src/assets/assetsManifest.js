@@ -62,8 +62,14 @@ export const ASSETS_MANIFEST = {
     },
     receptionist: {
       url: '/assets/models/receptionist.glb',
-      name: 'Receptionist / Employee Character (Rigged + 10 Clips)',
-      source: 'Mesh2Motion / PSX-Characters CC0 1.0 (psx-17) customized with Sentient Digital corporate attire',
+      name: 'Concierge Elena Rostova (Rigged + 10 Clips)',
+      source: 'Mesh2Motion / PSX-Characters CC0 1.0 + Sentient Digital Royal Violet Blazer',
+      status: 'verified',
+    },
+    aiArchitect: {
+      url: '/assets/models/ai-architect.glb',
+      name: 'Dr. Amara Chen Principal AI Architect (Rigged + 10 Clips)',
+      source: 'Mesh2Motion / PSX-Characters CC0 1.0 + AI Lab Architect White Coat',
       status: 'verified',
     },
   },

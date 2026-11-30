@@ -69,6 +69,9 @@ export function useInteractions(poseRef) {
       case 'meeting_room':
         state.openDialogue('meeting_arrival');
         return true;
+      case 'workstations':
+        state.openDialogue('workstations_arrival');
+        return true;
       case 'ai_lab':
         state.openDialogue('lab_arrival');
         return true;

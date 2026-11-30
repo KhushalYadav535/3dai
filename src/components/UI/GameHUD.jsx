@@ -41,6 +41,7 @@ export function GameHUD() {
   const receptionGreeted = useExperienceStore((s) => s.receptionGreeted);
   const escortActive = useExperienceStore((s) => s.escortActive);
   const exteriorTourActive = useExperienceStore((s) => s.exteriorTourActive);
+  const narrationLine = useExperienceStore((s) => s.narrationLine);
   const selectedRequirement = useExperienceStore((s) => s.selectedRequirement);
   const atmosphereMode = useExperienceStore((s) => s.atmosphereMode);
   const bloomEnabled = useExperienceStore((s) => s.bloomEnabled);
@@ -60,7 +61,7 @@ export function GameHUD() {
   const toggleMeetingSlide = useExperienceStore((s) => s.toggleMeetingSlide);
   const toggleMinimap = useExperienceStore((s) => s.toggleMinimap);
   const togglePause = useExperienceStore((s) => s.togglePause);
-  const jumpToScene = useExperienceStore((s) => s.jumpToScene);
+  const navigateToZone = useExperienceStore((s) => s.navigateToZone);
   const enterOfficeFromOutside = useExperienceStore((s) => s.enterOfficeFromOutside);
   const handleAction = useExperienceStore((s) => s.handleAction);
   const setCameraDistance = useExperienceStore((s) => s.setCameraDistance);
@@ -129,7 +130,7 @@ export function GameHUD() {
                 onClick={() => {
                   playClip('uiClick');
                   const idx = SCENE_ORDER.indexOf(currentScene);
-                  jumpToScene(SCENE_ORDER[(idx - 1 + SCENE_ORDER.length) % SCENE_ORDER.length]);
+                  navigateToZone(SCENE_ORDER[(idx - 1 + SCENE_ORDER.length) % SCENE_ORDER.length]);
                 }}
               >
                 ‹
@@ -145,7 +146,7 @@ export function GameHUD() {
                 onClick={() => {
                   playClip('uiClick');
                   const idx = SCENE_ORDER.indexOf(currentScene);
-                  jumpToScene(SCENE_ORDER[(idx + 1) % SCENE_ORDER.length]);
+                  navigateToZone(SCENE_ORDER[(idx + 1) % SCENE_ORDER.length]);
                 }}
               >
                 ›
@@ -161,7 +162,7 @@ export function GameHUD() {
                   className={`scene-step-btn ${active ? 'is-active' : ''}`}
                   onClick={() => {
                     playClip('uiClick');
-                    jumpToScene(id);
+                    navigateToZone(id);
                   }}
                 >
                   <span className="step-num">{index + 1}</span>
@@ -245,6 +246,14 @@ export function GameHUD() {
           </button>
         </div>
       </header>
+
+      {/* Guided Tour Concierge Voice Narration Toast */}
+      {!currentDialogue && narrationLine && (
+        <div className="narration-banner" role="status" aria-live="polite">
+          <span className="narration-speaker">{narrationLine.speaker}</span>
+          <span className="narration-text">{narrationLine.text}</span>
+        </div>
+      )}
 
       {/* Live Objective Tracker + Campus Radar Minimap */}
       {!isMobile && !currentDialogue && (

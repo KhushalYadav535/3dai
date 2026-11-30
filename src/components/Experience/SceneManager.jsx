@@ -179,7 +179,7 @@ export function SceneManager() {
       <WayfindingAndLabels
         onPinClick={(pin) => {
           playClip('uiClick');
-          useExperienceStore.getState().jumpToScene(pin.scene);
+          useExperienceStore.getState().navigateToZone(pin.scene);
         }}
       />
       <WaypointBeacons />

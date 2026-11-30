@@ -79,31 +79,31 @@ export const DIALOGUES = {
     id: 'reception_greeting',
     speaker: 'Elena Rostova',
     role: 'Client Concierge • Sentient Digital',
-    text: 'Hello! Welcome to Sentient Digital. How can we help you today?',
+    text: 'Hello! Welcome to Sentient Digital. Which solution track can I escort you through today?',
     options: [
       {
         id: 'req_ai',
-        label: 'I need an AI Solution.',
+        label: 'Custom AI Solution (Agents, Vision & Voice)',
         nextDialogue: 'response_ai',
-        requirement: 'AI Solution',
+        requirement: 'Custom AI Solution',
       },
       {
-        id: 'req_web',
-        label: 'I want to build a Website or Application.',
-        nextDialogue: 'response_web',
-        requirement: 'Website or Application',
+        id: 'req_banking',
+        label: 'Enterprise Banking Software',
+        nextDialogue: 'response_banking',
+        requirement: 'Enterprise Banking Software',
       },
       {
-        id: 'req_software',
-        label: 'I am interested in Software Development.',
-        nextDialogue: 'response_software',
-        requirement: 'Software Development',
+        id: 'req_it',
+        label: 'Cloud & IT Engineering Services',
+        nextDialogue: 'response_it_services',
+        requirement: 'Cloud & IT Engineering Services',
       },
       {
-        id: 'req_products',
-        label: 'I want to explore your Products.',
-        nextDialogue: 'response_products',
-        requirement: 'Explore Products',
+        id: 'req_mvp',
+        label: 'MVP & Product Prototyping (HRMS / Sahayog)',
+        nextDialogue: 'response_mvp',
+        requirement: 'MVP & Rapid Prototyping',
       },
     ],
   },
@@ -112,8 +112,8 @@ export const DIALOGUES = {
     id: 'response_ai',
     speaker: 'Elena Rostova',
     role: 'Client Concierge • Sentient Digital',
-    highlightZone: 'AI Innovation Lab & Executive Meeting Room',
-    text: 'Excellent choice! Our Applied AI team builds custom LLM copilots, voice agents, and computer vision pipelines. Follow me — I can escort you to the AI Innovation Lab or straight to the Executive Meeting Room to book your consultation.',
+    highlightZone: 'AI Innovation Lab (Dr. Amara Chen)',
+    text: 'Excellent choice! Our Applied AI team builds custom LLM copilots, voice agents, and computer vision pipelines. Follow me — I will walk beside you into our AI Innovation Lab to meet Dr. Amara Chen.',
     options: [
       {
         id: 'escort_lab',
@@ -138,12 +138,12 @@ export const DIALOGUES = {
     ],
   },
 
-  response_web: {
-    id: 'response_web',
+  response_banking: {
+    id: 'response_banking',
     speaker: 'Elena Rostova',
     role: 'Client Concierge • Sentient Digital',
-    highlightZone: 'Engineering Wing & Executive Meeting Room',
-    text: 'Wonderful! Our product teams craft interactive 3D web experiences, high-throughput web apps, and enterprise SaaS platforms. Follow me — I will escort you to our Engineering Wing or Meeting Room.',
+    highlightZone: 'Product Engineering Wing & Meeting Suite',
+    text: 'Wonderful! Our CoreBank Suite powers real-time ledgers, regulatory compliance, and AI fraud defense. Follow me right this way to inspect live banking dashboards in our Engineering Wing or Meeting Suite.',
     options: [
       {
         id: 'escort_ws',
@@ -157,7 +157,7 @@ export const DIALOGUES = {
       },
       {
         id: 'book_now',
-        label: 'Book Consultation Directly',
+        label: 'Book Banking Demo / Consultation',
         action: 'OPEN_BOOKING',
       },
       {
@@ -168,26 +168,26 @@ export const DIALOGUES = {
     ],
   },
 
-  response_software: {
-    id: 'response_software',
+  response_it_services: {
+    id: 'response_it_services',
     speaker: 'Elena Rostova',
     role: 'Client Concierge • Sentient Digital',
-    highlightZone: 'Engineering Wing & Executive Meeting Room',
-    text: 'Great! From CoreBank financial microservices to cloud modernization and DevSecOps automation, our pods engineer mission-critical software. Follow me to inspect our Engineering Wing or Meeting Room.',
+    highlightZone: 'Executive Meeting Room & Engineering Wing',
+    text: 'Great! From cloud architecture modernization to DevSecOps automation and dedicated engineering pods, we deliver mission-critical IT systems. Follow me to our Executive Meeting Room or Engineering Wing.',
     options: [
-      {
-        id: 'escort_ws',
-        label: 'Follow Elena to Engineering Wing',
-        action: 'PROCEED_TO_WORKSTATIONS',
-      },
       {
         id: 'escort_meeting',
         label: 'Follow Elena to Meeting Room',
         action: 'PROCEED_TO_MEETING',
       },
       {
+        id: 'escort_ws',
+        label: 'Follow Elena to Engineering Wing',
+        action: 'PROCEED_TO_WORKSTATIONS',
+      },
+      {
         id: 'book_now',
-        label: 'Book Consultation Directly',
+        label: 'Book IT Architecture Consultation',
         action: 'OPEN_BOOKING',
       },
       {
@@ -198,16 +198,16 @@ export const DIALOGUES = {
     ],
   },
 
-  response_products: {
-    id: 'response_products',
+  response_mvp: {
+    id: 'response_mvp',
     speaker: 'Elena Rostova',
     role: 'Client Concierge • Sentient Digital',
-    highlightZone: 'Engineering Wing & AI Innovation Lab',
-    text: 'Delighted to showcase our flagship suite: SentientCore AI, CoreBank Suite, HRMS Copilot, and SpatialCommerce 3D! Follow me to either the Engineering Wing product display or the AI Innovation Lab.',
+    highlightZone: 'Product Engineering Wing & AI Innovation Lab',
+    text: 'Delighted to walk you through our rapid MVP engineering and flagship products — SentientCore AI, CoreBank Suite, HRMS Copilot, and SpatialCommerce 3D! Follow me to our Engineering Wing.',
     options: [
       {
         id: 'escort_ws',
-        label: 'Follow Elena to Product Demos (Engineering Wing)',
+        label: 'Follow Elena to Engineering Wing (MVP & Products)',
         action: 'PROCEED_TO_WORKSTATIONS',
       },
       {
@@ -217,7 +217,7 @@ export const DIALOGUES = {
       },
       {
         id: 'book_now',
-        label: 'Book Product Demo / Consultation',
+        label: 'Book MVP Scoping Consultation',
         action: 'OPEN_BOOKING',
       },
       {
@@ -288,9 +288,9 @@ export const DIALOGUES = {
 
   lab_arrival: {
     id: 'lab_arrival',
-    speaker: 'Elena Rostova',
-    role: 'Sentient Digital AI Innovation Lab',
-    text: 'Welcome to the AI Innovation Lab — switch live neural modes on the hologram below, or head with me to the Meeting Room to book your consultation. Thank you for visiting Sentient Digital. Let\'s build something innovative together.',
+    speaker: 'Dr. Amara Chen',
+    role: 'Principal AI Architect • Sentient Digital AI Lab',
+    text: 'Welcome to our AI Innovation Lab — I\'m Dr. Amara Chen. Switch the live neural core modes below to inspect AI Agents, Vision Net, and Cloud Ops telemetry, or let Elena walk you to our Executive Meeting Room.',
     options: [
       {
         id: 'go_meeting_from_lab',
@@ -304,7 +304,7 @@ export const DIALOGUES = {
       },
       {
         id: 'free_explore_lab',
-        label: 'Explore Hologram & Continue',
+        label: 'Inspect Live Hologram Core',
         action: 'CLOSE_DIALOGUE',
       },
     ],

@@ -40,9 +40,9 @@ function StaffMember({ modelUrl, position, rotationY, primaryClip = 'Sitting', a
 export function AmbientStaff() {
   return (
     <group name="AmbientEngineeringStaff">
-      {/* Workstation pod seats inside Product Engineering Wing */}
+      {/* Workstation pod seats inside Product Engineering Wing (distinct outfits from Elena) */}
       <StaffMember
-        modelUrl={ASSETS_MANIFEST.models.receptionist.url}
+        modelUrl={ASSETS_MANIFEST.models.customer.url}
         position={[10.45, 0.02, -14.68]}
         rotationY={0}
         primaryClip="Sitting"

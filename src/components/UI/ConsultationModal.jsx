@@ -7,7 +7,6 @@ const SERVICE_OPTIONS = [
   'Enterprise Banking Software',
   'Cloud & IT Engineering Services',
   'MVP & Rapid Prototyping',
-  'HRMS & AI Copilot Integration',
   'Careers / Interview Inquiry',
   'Strategic Partnership Inquiry',
 ];

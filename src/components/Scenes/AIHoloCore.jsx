@@ -41,6 +41,9 @@ const MODE_PALETTES = {
   telemetry: { primary: '#059669', accent: '#6EE7B7', speed: 0.85 },
 };
 
+const _tmpPrimary = new THREE.Color();
+const _tmpAccent = new THREE.Color();
+
 export function AIHoloCore() {
   const aiLabMode = useExperienceStore((s) => s.aiLabMode);
   const isPaused = useExperienceStore((s) => s.isPaused);
@@ -48,14 +51,16 @@ export function AIHoloCore() {
   const ring1Ref = useRef();
   const ring2Ref = useRef();
   const latticeRef = useRef();
+  const lineMatRef = useRef();
+  const ring2MatRef = useRef();
 
   const palette = MODE_PALETTES[aiLabMode] || MODE_PALETTES.agents;
 
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color(palette.primary) },
-      uAccent: { value: new THREE.Color(palette.accent) },
+      uColor: { value: new THREE.Color(MODE_PALETTES.agents.primary) },
+      uAccent: { value: new THREE.Color(MODE_PALETTES.agents.accent) },
     }),
     []
   );
@@ -89,8 +94,16 @@ export function AIHoloCore() {
     if (isPaused) return;
     const t = state.clock.elapsedTime;
     uniforms.uTime.value = t;
-    uniforms.uColor.value.lerp(new THREE.Color(palette.primary), 0.08);
-    uniforms.uAccent.value.lerp(new THREE.Color(palette.accent), 0.08);
+    _tmpPrimary.set(palette.primary);
+    _tmpAccent.set(palette.accent);
+    uniforms.uColor.value.lerp(_tmpPrimary, 0.08);
+    uniforms.uAccent.value.lerp(_tmpAccent, 0.08);
+
+    if (lineMatRef.current) lineMatRef.current.color.lerp(_tmpAccent, 0.12);
+    if (ring2MatRef.current) {
+      ring2MatRef.current.color.lerp(_tmpAccent, 0.12);
+      ring2MatRef.current.emissive.lerp(_tmpPrimary, 0.12);
+    }
 
     const sp = palette.speed;
     if (groupRef.current) {
@@ -130,7 +143,7 @@ export function AIHoloCore() {
         {/* Neural Constellation Nodes & Filaments */}
         <group ref={latticeRef}>
           <lineSegments geometry={lineGeo}>
-            <lineBasicMaterial color={palette.accent} transparent opacity={0.78} />
+            <lineBasicMaterial ref={lineMatRef} color="#C4B5FD" transparent opacity={0.78} />
           </lineSegments>
           {nodePositions.map((pos, idx) => (
             <mesh key={idx} position={pos}>
@@ -138,7 +151,7 @@ export function AIHoloCore() {
               <meshStandardMaterial
                 color="#ffffff"
                 emissive={palette.accent}
-                emissiveIntensity={2.2}
+                emissiveIntensity={2.0}
                 roughness={0.1}
               />
             </mesh>
@@ -153,22 +166,23 @@ export function AIHoloCore() {
         <mesh ref={ring2Ref} rotation={[-0.65, 0.45, 0]}>
           <torusGeometry args={[0.62, 0.014, 12, 48]} />
           <meshStandardMaterial
-            color={palette.accent}
-            emissive={palette.primary}
-            emissiveIntensity={1.6}
+            ref={ring2MatRef}
+            color="#C4B5FD"
+            emissive="#7C3AED"
+            emissiveIntensity={1.5}
             roughness={0.2}
           />
         </mesh>
       </group>
 
-      {/* Floating Quantum Sparkles around Pedestal */}
+      {/* Static-geometry quantum sparkles so switching AI Lab modes never triggers buffer rebuilds */}
       <Sparkles
-        count={42}
-        scale={[2.2, 1.8, 2.2]}
+        count={32}
+        scale={[2.1, 1.7, 2.1]}
         position={[0, 2.0, 0]}
-        size={2.8}
-        speed={0.45}
-        color={palette.accent}
+        size={2.6}
+        speed={0.42}
+        color="#C4B5FD"
       />
     </group>
   );

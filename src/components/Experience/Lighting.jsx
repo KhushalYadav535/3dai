@@ -61,7 +61,7 @@ export function Lighting() {
       isTwilight ? 0.25 : 0.62,
       isTwilight ? -0.7 : 0.64
     );
-    gl.toneMappingExposure = isTwilight ? 1.02 : 0.86;
+    gl.toneMappingExposure = isTwilight ? 0.85 : 0.76;
   }, [isTwilight, skyUniforms, gl]);
 
   const labAccentColor =
@@ -87,20 +87,20 @@ export function Lighting() {
       <Environment
         map={twilightEnv}
         background={false}
-        environmentIntensity={isTwilight ? 0.90 : 0.56}
+        environmentIntensity={isTwilight ? 0.56 : 0.45}
       />
 
       <hemisphereLight
         args={[
-          isTwilight ? '#b8c8f8' : '#e6effd',
-          isTwilight ? '#2b334f' : '#7d889c',
-          isTwilight ? 0.72 : 0.56,
+          isTwilight ? '#9fb4ef' : '#dce8fa',
+          isTwilight ? '#1e253d' : '#647084',
+          isTwilight ? 0.48 : 0.44,
         ]}
       />
 
       <directionalLight
         position={isTwilight ? [-20, 18, 20] : [18, 28, 22]}
-        intensity={isTwilight ? 1.52 : 1.38}
+        intensity={isTwilight ? 1.15 : 1.18}
         color={isTwilight ? '#ffd8b0' : '#fffaf0'}
         castShadow
         shadow-mapSize-width={shadowRes}
@@ -115,18 +115,18 @@ export function Lighting() {
       />
 
       {/* Exterior entrance canopy & violet atrium architectural glow */}
-      <pointLight position={[0, 4.1, 12.2]} intensity={isTwilight ? 2.2 : 1.1} distance={15} decay={2} color="#ede9fe" />
-      <pointLight position={[-11, 2.5, 9.2]} intensity={isTwilight ? 2.4 : 1.0} distance={14} decay={2} color="#8b5cf6" />
-      <pointLight position={[11, 2.5, 9.2]} intensity={isTwilight ? 2.0 : 1.0} distance={14} decay={2} color="#7c3aed" />
+      <pointLight position={[0, 4.1, 12.2]} intensity={isTwilight ? 1.4 : 0.75} distance={14} decay={2} color="#ede9fe" />
+      <pointLight position={[-11, 2.5, 9.2]} intensity={isTwilight ? 1.5 : 0.7} distance={13} decay={2} color="#8b5cf6" />
+      <pointLight position={[11, 2.5, 9.2]} intensity={isTwilight ? 1.35 : 0.7} distance={13} decay={2} color="#7c3aed" />
 
-      {/* Interior warm architectural atrium illumination */}
-      <pointLight position={[0, 4.1, 4.5]} intensity={isTwilight ? 2.0 : 1.35} distance={15} decay={2} color="#f5f7ff" />
-      <pointLight position={[0, 4.1, -4.5]} intensity={isTwilight ? 2.25 : 1.4} distance={17} decay={2} color="#fff3e0" />
-      <pointLight position={[-11.5, 3.6, -13.5]} intensity={isTwilight ? 2.0 : 1.35} distance={14} decay={2} color="#f8fafc" />
-      <pointLight position={[11.5, 3.6, -13.5]} intensity={isTwilight ? 1.9 : 1.35} distance={14} decay={2} color="#eef2ff" />
+      {/* Interior balanced architectural atrium illumination (calibrated to prevent floor blow-out) */}
+      <pointLight position={[0, 4.0, 4.5]} intensity={isTwilight ? 0.95 : 0.72} distance={14} decay={2} color="#eef2ff" />
+      <pointLight position={[0, 4.0, -4.5]} intensity={isTwilight ? 1.05 : 0.78} distance={15} decay={2} color="#fff3e0" />
+      <pointLight position={[-11.5, 3.6, -13.5]} intensity={isTwilight ? 0.95 : 0.72} distance={13} decay={2} color="#f1f5f9" />
+      <pointLight position={[11.5, 3.6, -13.5]} intensity={isTwilight ? 0.92 : 0.72} distance={13} decay={2} color="#eef2ff" />
 
       {/* Sentient Digital AI Innovation Lab dynamic core light */}
-      <pointLight position={[0, 2.8, -15.5]} intensity={4.0} distance={14} decay={2} color={labAccentColor} />
+      <pointLight position={[0, 2.8, -15.5]} intensity={2.1} distance={11} decay={2} color={labAccentColor} />
     </>
   );
 }

@@ -83,7 +83,7 @@ export function CampusMinimap() {
                 stroke="#fff"
                 strokeWidth="0.8"
               />
-              <title>Jump to {z.label}</title>
+              <title>Quick Jump to {z.label}</title>
             </g>
           );
         })}

@@ -15,6 +15,15 @@ const MOBILE_SHORT_LABELS = {
   lab: 'AI Lab',
 };
 
+const DESKTOP_NAV_LABELS = {
+  outside: 'Outside HQ',
+  security: 'Security',
+  reception: 'Reception',
+  meeting: 'Meeting Room',
+  workstations: 'Engineering',
+  lab: 'AI Lab',
+};
+
 export function GameHUD() {
   const screenMode = useExperienceStore((s) => s.screenMode);
   const isLoaded = useExperienceStore((s) => s.isLoaded);
@@ -156,7 +165,7 @@ export function GameHUD() {
                   }}
                 >
                   <span className="step-num">{index + 1}</span>
-                  <span className="step-label">{SCENES[id].label}</span>
+                  <span className="step-label">{DESKTOP_NAV_LABELS[id] || SCENES[id].label}</span>
                 </button>
               );
             })
@@ -164,20 +173,20 @@ export function GameHUD() {
         </nav>
 
         <div className="hud-top-actions">
-          <button
-            type="button"
-            className={isMobile ? 'hud-icon-btn' : 'hud-text-btn'}
-            aria-label={voiceEnabled ? 'Mute NPC Voice' : 'Enable NPC Voice'}
-            title={voiceEnabled ? 'Elena & Marcus Voice On' : 'NPC Voice Off'}
-            onClick={() => {
-              playClip('uiClick');
-              toggleVoice();
-            }}
-          >
-            {isMobile
-              ? (voiceEnabled ? '🎙' : '🔇')
-              : (voiceEnabled ? '🎙 Voice On' : '🎙 Voice Off')}
-          </button>
+          {!isMobile && (
+            <button
+              type="button"
+              className="hud-text-btn"
+              aria-label={voiceEnabled ? 'Mute NPC Voice' : 'Enable NPC Voice'}
+              title={voiceEnabled ? 'Elena & Marcus Voice On' : 'NPC Voice Off'}
+              onClick={() => {
+                playClip('uiClick');
+                toggleVoice();
+              }}
+            >
+              {voiceEnabled ? '🎙 Voice On' : '🎙 Voice Off'}
+            </button>
+          )}
 
           <button
             type="button"
@@ -270,6 +279,14 @@ export function GameHUD() {
               step="0.1"
               value={cameraConfig.height}
               onChange={(e) => setCameraHeight(Number(e.target.value))}
+            />
+          </label>
+          <label className="setting-toggle-row">
+            <span>NPC Spoken Voice</span>
+            <input
+              type="checkbox"
+              checked={voiceEnabled}
+              onChange={() => toggleVoice()}
             />
           </label>
           {!isMobile && (

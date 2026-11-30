@@ -102,7 +102,7 @@ export function Employee({
         return;
       }
 
-      const speed = 2.95;
+      const speed = 3.65;
       const step = Math.min(dist, speed * dt);
       curPos.x += (dx / dist) * step;
       curPos.z += (dz / dist) * step;

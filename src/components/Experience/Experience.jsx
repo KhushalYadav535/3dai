@@ -36,46 +36,35 @@ class WebGLErrorBoundary extends React.Component {
 }
 
 function ProgressWatcher() {
-  const { progress, active, loaded } = useProgress();
   const isLoaded = useExperienceStore((s) => s.isLoaded);
   const setLoadProgress = useExperienceStore((s) => s.setLoadProgress);
   const setIsLoaded = useExperienceStore((s) => s.setIsLoaded);
-  const maxShownRef = useRef(6);
-  const realPctRef = useRef(6);
+  const maxShownRef = useRef(8);
 
   useEffect(() => {
     if (isLoaded) return undefined;
-    const ratioPct = loaded > 0 ? Math.min(96, Math.round((loaded / 16) * 100)) : 6;
-    const rawPct = Math.round(progress);
-    realPctRef.current = Math.max(realPctRef.current, ratioPct, rawPct);
-
-    if (!active && progress >= 100) {
-      maxShownRef.current = 100;
-      const raf = requestAnimationFrame(() => setLoadProgress(100));
-      const timer = setTimeout(() => setIsLoaded(true), 240);
-      return () => {
-        cancelAnimationFrame(raf);
-        clearTimeout(timer);
-      };
-    }
-    return undefined;
-  }, [progress, active, loaded, isLoaded, setLoadProgress, setIsLoaded]);
-
-  useEffect(() => {
-    if (isLoaded) return undefined;
-    const startRaf = requestAnimationFrame(() => setLoadProgress(maxShownRef.current));
+    // Poll useProgress store outside synchronous Suspense renders so React never warns during asset registration
+    setLoadProgress(maxShownRef.current);
     const interval = setInterval(() => {
-      const cap = realPctRef.current >= 98 ? 100 : Math.max(realPctRef.current, Math.min(92, maxShownRef.current + 4));
-      if (cap > maxShownRef.current) {
-        maxShownRef.current = cap;
-        setLoadProgress(cap);
+      const snap = useProgress.getState();
+      const ratioPct = snap.loaded > 0 ? Math.min(96, Math.round((snap.loaded / 16) * 100)) : 8;
+      const realPct = Math.max(ratioPct, Math.round(snap.progress || 0));
+      const smoothFloor = Math.min(92, maxShownRef.current + 4);
+      const nextPct = Math.max(maxShownRef.current, realPct, smoothFloor);
+
+      if (!snap.active && snap.progress >= 100) {
+        maxShownRef.current = 100;
+        setLoadProgress(100);
+        clearInterval(interval);
+        setTimeout(() => setIsLoaded(true), 240);
+      } else if (nextPct > maxShownRef.current) {
+        maxShownRef.current = nextPct;
+        setLoadProgress(nextPct);
       }
-    }, 180);
-    return () => {
-      cancelAnimationFrame(startRaf);
-      clearInterval(interval);
-    };
-  }, [isLoaded, setLoadProgress]);
+    }, 150);
+
+    return () => clearInterval(interval);
+  }, [isLoaded, setLoadProgress, setIsLoaded]);
 
   return null;
 }
@@ -94,6 +83,7 @@ export function Experience() {
           camera={{ fov: 50, near: 0.1, far: 160, position: [0, 3.6, 25] }}
           gl={{
             antialias: true,
+            preserveDrawingBuffer: true,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.04,

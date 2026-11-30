@@ -79,12 +79,12 @@ export const STATIC_COLLIDERS = [
   // Reception desk, logo feature wall, and lobby plants
   { id: 'reception-desk', minX: -2.35, maxX: 2.35, minZ: -4.75, maxZ: -3.65 },
   { id: 'logo-wall', minX: -4.4, maxX: 4.4, minZ: -7.65, maxZ: -7.15 },
-  { id: 'lobby-plant-left', minX: -5.3, maxX: -4.3, minZ: -7.1, maxZ: -6.1 },
-  { id: 'lobby-plant-right', minX: 4.3, maxX: 5.3, minZ: -7.1, maxZ: -6.1 },
+  { id: 'lobby-plant-left', minX: -5.1, maxX: -4.5, minZ: -6.9, maxZ: -6.3 },
+  { id: 'lobby-plant-right', minX: 4.5, maxX: 5.1, minZ: -6.9, maxZ: -6.3 },
   // Lounge sofa, coffee table, plant & espresso bar
   { id: 'lounge-sofa', minX: 5.8, maxX: 8.6, minZ: -4.0, maxZ: -2.9 },
   { id: 'lounge-coffee', minX: 6.4, maxX: 8.0, minZ: -2.6, maxZ: -1.6 },
-  { id: 'lounge-plant', minX: 8.8, maxX: 9.8, minZ: -4.3, maxZ: -3.3 },
+  { id: 'lounge-plant', minX: 9.0, maxX: 9.6, minZ: -4.1, maxZ: -3.5 },
   { id: 'espresso-bar', minX: 10.9, maxX: 12.1, minZ: -4.2, maxZ: -1.6 },
   // Meeting room glass perimeter (doorway open on east wall at z=[-14.3, -11.5])
   { id: 'meeting-north', minX: -16.4, maxX: -6.6, minZ: -18.5, maxZ: -18.0 },

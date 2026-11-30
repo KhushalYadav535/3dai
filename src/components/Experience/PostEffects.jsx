@@ -11,9 +11,9 @@ export function PostEffects() {
     <EffectComposer multisampling={0}>
       <Bloom
         mipmapBlur
-        luminanceThreshold={1.15}
+        luminanceThreshold={1.25}
         luminanceSmoothing={0.22}
-        intensity={0.30}
+        intensity={0.22}
       />
       <Vignette eskil={false} offset={0.22} darkness={0.30} />
     </EffectComposer>

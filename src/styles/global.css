@@ -1353,188 +1353,42 @@ button:active {
   margin-right: 0.25rem;
 }
 
-@media (max-width: 640px) {
-  .booking-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .consultation-card {
-    padding: 1.15rem 1.2rem;
-  }
-}
-
-/* Consultation Booking Modal */
-.consultation-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 65;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.2rem;
-  background: rgba(8, 13, 30, 0.72);
-  backdrop-filter: blur(14px);
-}
-
-.consultation-card {
-  width: min(620px, 100%);
-  max-height: 92vh;
-  overflow-y: auto;
-  background: linear-gradient(145deg, rgba(16, 27, 59, 0.96), rgba(11, 18, 42, 0.96));
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  border-radius: 20px;
-  padding: 1.5rem 1.7rem;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
-  color: #f8fafc;
-}
-
-.consultation-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.15rem;
-}
-
-.consultation-kicker {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a78bfa;
-  margin-bottom: 0.25rem;
-}
-
-.consultation-header h2 {
-  margin: 0;
-  font-size: 1.32rem;
-  line-height: 1.25;
-}
-
-.booking-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.booking-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.booking-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.booking-field input,
-.booking-field select,
-.booking-field textarea {
-  width: 100%;
-  box-sizing: border-box;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.26);
-  background: rgba(15, 23, 42, 0.75);
-  color: #f8fafc;
-  padding: 0.62rem 0.78rem;
-  font-size: 0.88rem;
-  font-family: inherit;
-}
-
-.booking-field input:focus,
-.booking-field select:focus,
-.booking-field textarea:focus {
-  outline: none;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.28);
-}
-
-.booking-error {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #fca5a5;
-}
-
-.booking-actions,
-.booking-handoff-links,
-.booking-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.65rem;
-  margin-top: 0.35rem;
-}
-
-.booking-handoff-links {
-  justify-content: flex-start;
-  margin-top: 1rem;
-}
-
-.booking-handoff-links a {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.booking-success-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.booking-pass-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-
-.pass-status-badge {
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  color: #6ee7b7;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 0.28rem 0.68rem;
-  border-radius: 999px;
-}
-
-.pass-ref-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #c4b5fd;
-}
-
-.booking-confirm-copy {
-  margin: 0;
+.consultation-card .btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #e2e8f0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.booking-summary-box {
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.38rem;
-  font-size: 0.84rem;
-  color: #cbd5e1;
-}
-
-.booking-summary-box span {
-  color: #94a3b8;
+  padding: 0.65rem 1.05rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
   font-weight: 600;
-  margin-right: 0.25rem;
+}
+
+.consultation-card .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .mobile-scene-pill {
+    gap: 0.3rem;
+    padding: 0.1rem 0.25rem;
+  }
+
+  .mobile-scene-name {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .hud-icon-btn {
+    width: 31px;
+    height: 31px;
+  }
+
+  .hud-text-btn {
+    height: 31px;
+    padding: 0 0.5rem;
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 640px) {

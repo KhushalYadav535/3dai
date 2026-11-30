@@ -1,7 +1,7 @@
 import { STATIC_COLLIDERS, WORLD_BOUNDS } from '../config/scenes';
 
 const CELL = 0.5;
-const CLEARANCE = 0.56;
+const CLEARANCE = 0.42;
 const MIN_X = -17.5;
 const MAX_X = 17.5;
 const MIN_Z = -21.5;

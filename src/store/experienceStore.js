@@ -176,7 +176,7 @@ export const useExperienceStore = create((set, get) => ({
   advanceWalkWaypoint: () => {
     const { walkQueue, onWalkCompleteAction } = get();
     if (walkQueue.length <= 1) {
-      set({ walkQueue: [], onWalkCompleteAction: null, escortActive: false, escortQueue: [] });
+      set({ walkQueue: [], onWalkCompleteAction: null });
       if (onWalkCompleteAction) get().handleAction(onWalkCompleteAction);
     } else {
       set({ walkQueue: walkQueue.slice(1) });
@@ -200,9 +200,9 @@ export const useExperienceStore = create((set, get) => ({
     const escortRef = typeof window !== 'undefined' ? window.__sentientEscortPose?.current?.position : null;
     const escortStart = escortRef ? [escortRef.x, 0, escortRef.z] : [0.45, 0, -5.05];
 
-    // If Elena is behind the reception desk (z < -4.7 and |x| < 2.4), first step smoothly around desk right edge
+    // Only step around the reception desk if Elena is actually behind it (z in [-6.6, -4.6], |x| < 2.4)
     let escortPath = [];
-    if (escortStart[2] < -4.6 && Math.abs(escortStart[0]) < 2.4) {
+    if (escortStart[2] < -4.6 && escortStart[2] > -6.6 && Math.abs(escortStart[0]) < 2.4) {
       const sideExit = [2.85, 0, -5.0];
       const frontExit = [2.85, 0, -3.2];
       escortPath = [sideExit, frontExit, ...findNavPath(frontExit, escortGoal)];
